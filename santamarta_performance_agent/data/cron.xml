@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_collect_snapshot" model="ir.cron">
+        <field name="name">Santa Marta: collect performance snapshot</field>
+        <field name="model_id" ref="model_santamarta_performance_agent_collector"/>
+        <field name="state">code</field>
+        <field name="code">model.capture_local_snapshot()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

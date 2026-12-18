@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="santamarta_performance_agent.Dashboard">
+        <main class="sm_performance_dashboard h-100 overflow-auto">
+            <div class="sm_performance_layout">
+                <header class="sm_performance_header">
+                    <div class="sm_brand">
+                        <img src="/santamarta_performance_agent/static/description/icon.png" alt="Santa Marta AB"/>
+                        <div>
+                            <p class="sm_kicker">Santa Marta Performance Analyzer</p>
+                            <h1>Performance overview</h1>
+                            <p class="sm_muted mb-0">Metrics collected in this Odoo database</p>
+                        </div>
+                    </div>
+                    <div class="sm_dashboard_actions">
+                        <label class="visually-hidden" for="sm_performance_range">History range</label>
+                        <select class="form-select" id="sm_performance_range" t-on-change="this.setRange">
+                            <option value="1" t-att-selected="this.state.hours === 1">Last hour</option>
+                            <option value="6" t-att-selected="this.state.hours === 6">Last 6 hours</option>
+                            <option value="24" t-att-selected="this.state.hours === 24">Last 24 hours</option>
+                        </select>
+                        <button class="btn btn-secondary" t-on-click="this.load" t-att-disabled="this.state.loading">
+                            <i class="oi me-2" data-icon="refresh" aria-hidden="true"/>Refresh
+                        </button>
+                    </div>
+                </header>
+
+                <p t-if="this.state.error" class="alert alert-warning" role="alert">Could not refresh performance data. Try again shortly.</p>
+                <t t-if="this.latest">
+                    <div class="sm_capture">
+                        <span><i class="oi me-2" data-icon="database" aria-hidden="true"/>Local monitoring</span>
+                        <span>Last collected <strong t-out="this.date(this.latest.collected_at)"/></span>
+                    </div>
+                    <div class="sm_performance_cards">
+                        <section t-foreach="this.cards" t-as="card" t-key="card_index" class="sm_panel sm_kpi">
+                            <div class="sm_kpi_top">
+                                <h2 t-out="card[0]"/>
+                                <span t-att-class="'sm_signal sm_tone_' + card[5]"><i class="oi" t-att-data-icon="card[4]" aria-hidden="true"/></span>
+                            </div>
+                            <strong class="sm_kpi_value" t-out="this.format(card[1], card[2])"/>
+                            <span class="sm_muted" t-out="card[3]"/>
+                        </section>
+                    </div>
+
+                    <div class="sm_panel_grid">
+                        <section class="sm_panel">
+                            <div class="sm_panel_head">
+                                <div><h2>Response time</h2><p class="sm_muted">Sampled server processing time · p95</p></div>
+                                <span class="sm_badge"><t t-out="this.state.rows.length"/> captures</span>
+                            </div>
+                            <div t-if="this.hasSeries('response')" class="sm_performance_plot">
+                                <canvas t-ref="this.responseChart.ref" role="img" aria-label="History of p95 server processing time"/>
+                            </div>
+                            <div t-else="" class="sm_plot_empty">No sampled response times in this period.</div>
+                            <p class="sm_muted sm_help mb-0">Small samples can vary widely. This chart measures processing on the server.</p>
+                        </section>
+
+                        <section class="sm_panel">
+                            <div class="sm_panel_head">
+                                <div><h2>Resource usage</h2><p class="sm_muted">Latest collected values</p></div>
+                            </div>
+                            <div class="sm_resources">
+                                <div t-foreach="this.resources" t-as="resource" t-key="resource_index">
+                                    <div class="sm_resource_label">
+                                        <span t-out="resource[0]"/><strong t-out="this.format(resource[1], '%')"/>
+                                    </div>
+                                    <div class="sm_track" aria-hidden="true">
+                                        <span t-att-class="'sm_fill_' + resource[2]" t-att-style="'width:' + (resource[1] || 0) + '%'"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sm_host_details">
+                                <div><span class="sm_muted">CPU cores</span><strong t-out="this.format(this.latest.metrics.cpu_cores)"/></div>
+                                <div><span class="sm_muted">Load average · 1 min</span><strong t-out="this.format(this.latest.metrics.load_1m)"/></div>
+                            </div>
+                        </section>
+
+                        <section class="sm_panel">
+                            <div class="sm_panel_head">
+                                <div><h2>Resource history</h2><p class="sm_muted">Host utilization over time</p></div>
+                                <label>
+                                    <span class="visually-hidden">Resource</span>
+                                    <select class="form-select" t-on-change="(ev) => this.state.resource = ev.target.value">
+                                        <option value="cpu" t-att-selected="this.state.resource === 'cpu'">CPU</option>
+                                        <option value="memory" t-att-selected="this.state.resource === 'memory'">Memory</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div t-if="this.hasSeries(this.state.resource)" class="sm_performance_plot">
+                                <canvas t-ref="this.resourceChart.ref" role="img" t-att-aria-label="this.state.resource === 'cpu' ? 'Host CPU history' : 'Host memory history'"/>
+                            </div>
+                            <div t-else="" class="sm_plot_empty">No resource measurements in this period.</div>
+                        </section>
+
+                        <section class="sm_panel">
+                            <div class="sm_panel_head">
+                                <div><h2>Diagnostics</h2><p class="sm_muted">Based on the latest capture</p></div>
+                                <span class="sm_badge" t-out="this.diagnostics.length"/>
+                            </div>
+                            <ul t-if="this.diagnostics.length" class="sm_diagnostics">
+                                <li t-foreach="this.diagnostics" t-as="message" t-key="message">
+                                    <i class="oi" data-icon="error" aria-hidden="true"/>
+                                    <span t-out="message"/>
+                                </li>
+                            </ul>
+                            <div t-else="" class="sm_diagnostics_clear">
+                                <i class="oi" data-icon="check_circle" aria-hidden="true"/>
+                                <span>No alerts in the latest capture</span>
+                            </div>
+                        </section>
+
+                        <section class="sm_panel">
+                            <div class="sm_panel_head">
+                                <div><h2>Response by application</h2><p class="sm_muted">p95 and number of samples in the latest capture</p></div>
+                            </div>
+                            <div t-if="this.applications.length" class="sm_resources">
+                                <div t-foreach="this.applications" t-as="row" t-key="row.key">
+                                    <div class="sm_resource_label">
+                                        <span t-out="row.label"/>
+                                        <div><strong t-out="this.format(row.p95_ms, ' ms')"/> <span class="sm_muted">· <t t-out="row.count"/> samples</span></div>
+                                    </div>
+                                    <div class="sm_track" aria-hidden="true"><span class="sm_fill_blue" t-att-style="'width:' + row.width + '%'"/></div>
+                                </div>
+                            </div>
+                            <p t-else="" class="sm_muted mb-0">No application samples in the latest capture.</p>
+                        </section>
+
+                        <section class="sm_panel">
+                            <div class="sm_panel_head"><div><h2>Odoo and database</h2><p class="sm_muted">Latest operational metrics</p></div></div>
+                            <dl class="sm_operational">
+                                <div t-foreach="this.operationalMetrics" t-as="metric" t-key="metric_index">
+                                    <dt t-out="metric[0]"/>
+                                    <dd t-out="this.format(metric[1], metric[2])"/>
+                                </div>
+                            </dl>
+                        </section>
+                    </div>
+                </t>
+                <div t-elif="!this.state.error" class="sm_panel sm_plot_empty">
+                    <t t-if="this.state.loading">Loading performance metrics…</t>
+                    <t t-else="">No captures in this period. Odoo collects metrics every five minutes.</t>
+                </div>
+            </div>
+        </main>
+    </t>
+</templates>

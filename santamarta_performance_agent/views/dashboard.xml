@@ -1,0 +1,10 @@
+<odoo>
+    <record id="action_performance_dashboard" model="ir.actions.client">
+        <field name="name">Performance</field>
+        <field name="tag">santamarta_performance_dashboard</field>
+    </record>
+    <menuitem id="menu_performance_dashboard" name="Performance"
+              action="action_performance_dashboard" groups="base.group_system"
+              web_icon="santamarta_performance_agent,static/description/icon.png"
+              sequence="95"/>
+</odoo>

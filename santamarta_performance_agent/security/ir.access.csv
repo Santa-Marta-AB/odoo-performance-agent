@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_performance_snapshot_system,Performance snapshots for administrators,santamarta.performance.snapshot,base.group_system,r,
