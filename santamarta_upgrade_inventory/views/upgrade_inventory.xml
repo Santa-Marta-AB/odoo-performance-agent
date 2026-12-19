@@ -1,0 +1,10 @@
+<odoo>
+    <record id="action_upgrade_inventory" model="ir.actions.client">
+        <field name="name">Upgrade Inventory</field>
+        <field name="tag">santamarta_upgrade_inventory</field>
+    </record>
+    <menuitem id="menu_upgrade_inventory" name="Upgrade Inventory"
+              action="action_upgrade_inventory" groups="base.group_system"
+              web_icon="santamarta_upgrade_inventory,static/description/icon.png"
+              sequence="96"/>
+</odoo>

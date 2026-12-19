@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="santamarta_upgrade_inventory.Inventory">
+        <main class="sm_upgrade_inventory h-100 overflow-auto">
+            <div class="sm_upgrade_wrap">
+                <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div class="d-flex align-items-center gap-3">
+                        <img class="sm_upgrade_logo" src="/santamarta_upgrade_inventory/static/description/icon.png" alt="Santa Marta AB"/>
+                        <div>
+                            <h1 class="mb-1">Upgrade Inventory</h1>
+                            <p class="text-muted mb-0">Review what is installed before planning an upgrade.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-secondary" t-on-click="this.load" t-att-disabled="this.state.loading">Refresh</button>
+                        <button class="btn btn-primary" t-on-click="this.download" t-att-disabled="!this.state.report">
+                            <i class="oi me-1" data-icon="download" aria-hidden="true"/>
+                            <t t-if="this.state.full">Export full inventory</t><t t-else="">Export migration review</t>
+                        </button>
+                    </div>
+                </header>
+
+                <p t-if="this.state.error" class="alert alert-warning" role="alert">Could not load the inventory. Try refreshing.</p>
+                <t t-if="this.state.report">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h2 class="h5 mb-0"><t t-if="this.state.full">Full inventory</t><t t-else="">Migration review</t></h2>
+                        <button class="btn btn-secondary" t-on-click="this.toggleScope" t-att-aria-pressed="this.state.full ? 'true' : 'false'">
+                            <t t-if="this.state.full">Show migration review</t><t t-else="">Show full inventory</t>
+                        </button>
+                    </div>
+                    <div class="sm_upgrade_summary mb-3">
+                        <section t-foreach="this.summary" t-as="card" t-key="card_index" class="sm_upgrade_surface p-3">
+                            <div class="sm_upgrade_card_header">
+                                <h2 class="h6 text-muted mb-0" t-out="card[0]"/>
+                                <span t-att-class="'sm_upgrade_icon sm_upgrade_icon_' + card[3]" aria-hidden="true">
+                                    <i class="oi" t-att-data-icon="card[2]"/>
+                                </span>
+                            </div>
+                            <strong class="fs-2" t-out="card[1]"/>
+                        </section>
+                    </div>
+                    <p class="text-muted mb-3">
+                        Odoo <t t-out="this.state.report.odoo_version"/> · Captured <t t-out="this.generatedAt"/>.
+                        Findings describe this installation. Target-version compatibility has not been assessed.
+                    </p>
+                    <section class="sm_upgrade_surface p-3 p-lg-4">
+                        <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Inventory sections">
+                            <t t-foreach="Object.entries(this.tables)" t-as="entry" t-key="entry[0]">
+                                <button t-att-class="'btn ' + (this.state.tab === entry[0] ? 'btn-primary' : 'btn-secondary')"
+                                        t-att-aria-pressed="this.state.tab === entry[0] ? 'true' : 'false'"
+                                        t-on-click="() => this.selectTab(entry[0])" t-out="entry[1].label"/>
+                            </t>
+                        </nav>
+                        <t t-set="table" t-value="this.table"/>
+                        <label class="form-label" for="sm_upgrade_query">Filter this section</label>
+                        <input id="sm_upgrade_query" class="form-control sm_upgrade_search mb-3" type="search"
+                               t-att-value="this.state.query" t-on-input="this.filter"/>
+                        <div t-if="table.rows.length" class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th t-foreach="table.columns" t-as="column" t-key="column_index" scope="col" t-out="column"/>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="table.rows" t-as="row" t-key="row_index">
+                                        <td t-foreach="row" t-as="cell" t-key="cell_index" t-out="cell ?? '—'"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p t-else="" class="text-muted" t-out="table.empty || (this.state.query ? 'No matching items.' : 'No items in this section.')"/>
+                        <footer class="d-flex justify-content-between align-items-center gap-2 mt-3">
+                            <span class="text-muted" t-out="table.range"/>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-secondary" t-att-disabled="!table.canGoBack" t-on-click="() => this.state.page--">Previous</button>
+                                <button class="btn btn-secondary" t-att-disabled="!table.canGoForward" t-on-click="() => this.state.page++">Next</button>
+                            </div>
+                        </footer>
+                    </section>
+                </t>
+                <p t-elif="this.state.loading" class="text-muted">Collecting metadata…</p>
+            </div>
+        </main>
+    </t>
+</templates>

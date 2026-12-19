@@ -1,0 +1,58 @@
+.sm_upgrade_inventory {
+    background: var(--bs-tertiary-bg, #f5f7fb);
+}
+
+.sm_upgrade_wrap {
+    max-width: 1540px;
+    margin-inline: auto;
+    padding: clamp(16px, 3vw, 42px);
+}
+
+.sm_upgrade_logo {
+    width: clamp(52px, 7vw, 76px);
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: white;
+    border: 1px solid var(--bs-border-color, #e1e7f0);
+    border-radius: .75rem;
+    padding: .55rem;
+}
+
+.sm_upgrade_summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+}
+
+.sm_upgrade_surface {
+    background: var(--bs-body-bg, white);
+    border: 1px solid var(--bs-border-color, #e1e7f0);
+    border-radius: .8rem;
+    min-width: 0;
+}
+
+.sm_upgrade_card_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-bottom: .35rem;
+}
+
+.sm_upgrade_icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .55rem;
+    font-size: 1.15rem;
+}
+
+.sm_upgrade_icon_blue { color: #5362cb; background: #e9edff; }
+.sm_upgrade_icon_purple { color: #7850a2; background: #f0e7fc; }
+.sm_upgrade_icon_teal { color: #176f6c; background: #e1f4f2; }
+.sm_upgrade_icon_orange { color: #a45b21; background: #fdf0e2; }
+
+.sm_upgrade_search { max-width: 25rem; }
+.sm_upgrade_inventory td { overflow-wrap: anywhere; min-width: 7rem; }
