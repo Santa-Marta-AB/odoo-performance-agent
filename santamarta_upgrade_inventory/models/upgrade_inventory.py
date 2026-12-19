@@ -117,6 +117,15 @@ class UpgradeInventory(models.AbstractModel):
     def _inventory_custom_fields(self):
         rows = self.env["ir.model.fields"].search([("state", "=", "manual")], order="model, name")
         xml_ids = rows.get_external_id()
+        # Analytic plans can generate columns at runtime without external IDs.
+        dynamic_plan_columns = set()
+        analytic_models = set()
+        if "account.analytic.plan" in self.env:
+            project_plan_id = self.env["ir.config_parameter"].get_int("analytic.project_plan")
+            root_plans = self.env["account.analytic.plan"].search([("parent_id", "=", False)])
+            dynamic_plan_columns = {f"x_plan{plan.id}_id" for plan in root_plans if plan.id != project_plan_id}
+            analytic_models = self.env.registry.descendants(["analytic.plan.fields.mixin"], "_inherit")
+
         fields = []
         for row in rows:
             xml_id = xml_ids.get(row.id) or None
@@ -127,6 +136,18 @@ class UpgradeInventory(models.AbstractModel):
                     for module in ("analytic", "project")
                 }
             )
+            if not xml_id or xml_id.startswith("__export__."):
+                generated_plan = (
+                    row.name in dynamic_plan_columns
+                    and row.model in analytic_models
+                    and row.ttype == "many2one"
+                    and row.relation == "account.analytic.account"
+                    and row.store
+                    and not row.related
+                    and row.on_delete == "restrict"
+                    and row.copied
+                    and bool(row.index)
+                )
             fields.append({
                 "model": row.model, "name": row.name, "type": row.ttype,
                 "relation": row.relation or None, "required": row.required,

@@ -1,6 +1,6 @@
 {
     "name": "Upgrade Inventory",
-    "version": "20.0.2.0.0",
+    "version": "20.0.2.0.1",
     "category": "Tools",
     "summary": "Inventory your Odoo installation before an upgrade",
     "description": """
