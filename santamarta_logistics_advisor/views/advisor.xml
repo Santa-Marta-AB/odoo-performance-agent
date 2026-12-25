@@ -1,0 +1,88 @@
+<odoo>
+    <record id="view_diagnosis_form" model="ir.ui.view">
+        <field name="name">sm.logistics.diagnosis.form</field>
+        <field name="model">sm.logistics.diagnosis</field>
+        <field name="arch" type="xml">
+            <form string="Logistics Advisor">
+                <header>
+                    <button name="action_diagnose" type="object" string="Diagnose" class="oe_highlight"/>
+                    <field name="status" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <div class="alert alert-info" role="status">Local, read-only diagnosis of the current logistics configuration and visible documents. Forecast allocations are estimates. This report does not modify logistics transactions.</div>
+                    <group>
+                        <group><field name="source_ref"/><field name="company_id" groups="base.group_multi_company"/><field name="warehouse_id"/><field name="analyzer"/></group>
+                        <group><field name="quantity"/><field name="deadline"/><field name="result_limit"/><field name="checked_at"/></group>
+                    </group>
+                    <field name="line_ids" nolabel="1">
+                        <list create="0" edit="0" delete="0" decoration-danger="severity == 'critical'" decoration-warning="severity == 'warning'" decoration-muted="severity == 'info'">
+                            <field name="severity" widget="badge"/><field name="analyzer"/><field name="title"/><field name="product_id" optional="show"/>
+                            <field name="quantity" optional="hide"/><field name="relevant_date" optional="show"/><field name="confidence" widget="badge"/>
+                            <button name="action_open_source" type="object" icon="fa-external-link" title="Open evidence record"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_finding_form" model="ir.ui.view">
+        <field name="name">sm.logistics.diagnosis.line.form</field>
+        <field name="model">sm.logistics.diagnosis.line</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header><button name="action_open_source" type="object" string="Open evidence record" class="oe_highlight"/></header>
+                <sheet>
+                    <h1><field name="title"/></h1>
+                    <group><field name="severity" widget="badge"/><field name="confidence" widget="badge"/><field name="analyzer"/><field name="product_id"/><field name="quantity"/><field name="relevant_date"/></group>
+                    <separator string="What was observed"/><field name="observed" nolabel="1"/>
+                    <separator string="Why this happens"/><field name="explanation" nolabel="1"/>
+                    <separator string="Evidence"/><field name="evidence" nolabel="1"/><field name="source_ref"/>
+                    <separator string="What you can consider"/><field name="advice" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_diagnose" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="context">{'default_analyzer': 'all'}</field>
+    </record>
+    <menuitem id="menu_logistics" name="Logistics Advisor" sequence="85" groups="stock.group_stock_user" web_icon="santamarta_logistics_advisor,static/description/icon.png"/>
+    <menuitem id="menu_diagnose" name="Diagnose" parent="menu_logistics" action="action_diagnose" sequence="10"/>
+
+    <record id="action_diagnose_product_product" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="product.model_product_product"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_diagnose_product_template" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="product.model_product_template"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_diagnose_sale_order" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_diagnose_purchase_order" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="purchase.model_purchase_order"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_diagnose_mrp_production" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_diagnose_stock_move" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="stock.model_stock_move"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+    <record id="action_diagnose_stock_picking" model="ir.actions.act_window">
+        <field name="name">Diagnose logistics</field><field name="res_model">sm.logistics.diagnosis</field><field name="view_mode">form</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/><field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('stock.group_stock_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_diagnosis,Logistics diagnosis,sm.logistics.diagnosis,stock.group_stock_user,crud,
+rule_diagnosis,Logistics diagnosis company and ownership,sm.logistics.diagnosis,,crud,"[('company_id', 'in', company_ids)]"
+access_diagnosis_line,Logistics diagnosis.line,sm.logistics.diagnosis.line,stock.group_stock_user,crud,
+rule_diagnosis_line,Logistics diagnosis.line company and ownership,sm.logistics.diagnosis.line,,crud,"[('company_id', 'in', company_ids)]"
