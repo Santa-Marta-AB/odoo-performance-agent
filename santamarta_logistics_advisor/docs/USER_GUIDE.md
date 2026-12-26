@@ -137,3 +137,11 @@ After validating a monitor, select **Odoo activity** or **Email summary**. Only
 new and reopened incidents generate notifications. Summaries are queued once per
 batch and addressed to the execution user. Test-runner execution suppresses all
 notifications. Normal Odoo email processing controls when queued mail is sent.
+
+## Customer records and legacy demo navigation
+
+Use **Diagnose** with your own accessible products and documents. The module
+loads no sample product or Demo diagnosis menu. Updates remove the old demo
+shortcut and remove its action when no customer menu reuses it. Existing products
+are retained, including any old example product a customer may have changed or
+used in transactions. Upgrade the Free base and Professional if installed.

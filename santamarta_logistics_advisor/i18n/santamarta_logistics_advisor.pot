@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 00:12+0000\n"
-"PO-Revision-Date: 2026-12-26 00:12+0000\n"
+"POT-Creation-Date: 2026-12-26 01:32+0000\n"
+"PO-Revision-Date: 2026-12-26 01:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -101,11 +101,6 @@ msgstr ""
 #. module: santamarta_logistics_advisor
 #: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__advice
 msgid "Advice"
-msgstr ""
-
-#. module: santamarta_logistics_advisor
-#: model:product.template,name:santamarta_logistics_advisor.product_demo_product_template
-msgid "Advisor Demo — Uncovered component"
 msgstr ""
 
 #. module: santamarta_logistics_advisor
@@ -259,16 +254,6 @@ msgstr ""
 msgid ""
 "Demand %(qty).3f; reserved/prepared %(reserved).3f; visible free eligible "
 "stock %(free).3f %(unit)s. Policy %(policy)s; reserve date %(date)s."
-msgstr ""
-
-#. module: santamarta_logistics_advisor
-#: model:ir.ui.menu,name:santamarta_logistics_advisor.menu_demo
-msgid "Demo diagnosis"
-msgstr ""
-
-#. module: santamarta_logistics_advisor
-#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_demo_diagnosis
-msgid "Demo shortage diagnosis"
 msgstr ""
 
 #. module: santamarta_logistics_advisor

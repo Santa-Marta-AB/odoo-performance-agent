@@ -1,14 +1,14 @@
 # Odoo 19 verification report
 
 Verification date: 26 December 2026. Target: the local Odoo 19 Community checkout.
-Free version: 19.0.1.0.1, LGPL-3, EUR 0. Professional version: 19.0.1.3.1,
+Free version: 19.0.1.0.2, LGPL-3, EUR 0. Professional version: 19.0.1.3.2,
 OPL-1, EUR 149 as a one-off purchase for the selected Odoo major version.
 Enterprise validation remains pending.
 
 ## Automated functional and security checks
 
-The final suite completed **66 tests, zero failures and zero errors**, in
-**9.21 seconds**, using 10,043 queries including fixture setup. These are
+The final suite completed **70 tests, zero failures and zero errors**, in
+**10.14 seconds**, using 10,317 queries including fixture setup. These are
 synthetic-suite timings on the development host, not a production benchmark.
 The detailed result is in odoo19/logs/logistics-final-tests.log.
 
@@ -106,3 +106,23 @@ The owner has authorized GitHub publication. Free belongs on branch 19.0 of the
 existing public repository; Professional belongs on branch 19.0 of the separate
 private repository. The owner performs the Odoo Apps scan. Remote commit IDs and
 publication status are recorded separately in the release result.
+
+## Demo navigation removal
+
+The new Free package has no demo manifest entry or demo XML. Customer navigation
+uses Diagnose with existing products and documents. Native post-upgrade scripts
+in both Free and Pro remove the legacy module-owned menu. They remove its action
+only when no customer menu reuses it. Products are never deleted or archived by
+this cleanup; an unrelated menu with the same label is unaffected.
+
+The actual upgrade was exercised with noupdate legacy records in a disposable
+database. Both migration runners executed. Thirteen business tables, including
+products and product templates, retained identical row hashes. Four additional
+regressions cover Free and Pro, safe deletion, idempotence and customer action
+reuse. Development screenshots are refreshed after activating the cleanup.
+
+Authenticated development verification after activation confirms that Demo diagnosis
+is absent, Diagnose remains available and normal workflows pass without browser
+runtime errors. Updated evidence, diagnosis, exceptions and dashboard screenshots
+show the actual menu. Results are in .work/logistics-no-demo19-dashboard-ui-result.json,
+.work/logistics-no-demo19-demand-ui-result.json and .work/logistics-no-demo19-diagnosis-ui-result.json.
