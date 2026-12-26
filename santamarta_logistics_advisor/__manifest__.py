@@ -1,6 +1,6 @@
 {
     'name': 'Logistics Advisor',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'summary': 'Explain procurement, shortages, reservations and delivery risks locally',
     'category': 'Inventory/Inventory',
     'author': 'Santa Marta AB',
@@ -8,7 +8,6 @@
     'license': 'LGPL-3',
     'depends': ['stock', 'sale_stock', 'purchase_stock', 'mrp'],
     'data': ['security/ir.access.csv', 'views/advisor.xml'],
-    'demo': ['demo/demo.xml'],
     'application': True,
     'installable': True,
     'images': ['static/description/diagnosis.png'],

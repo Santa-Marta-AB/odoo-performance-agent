@@ -1,13 +1,13 @@
 # Verification report
 
-Verification date is 24 December 2026. Target is the existing Odoo 20 Community
+Verification date is 26 December 2026. Target is the existing Odoo 20 Community
 source checkout and development environment. The released addon version in this
-local package is `20.0.1.0.1` for Free and `20.0.1.3.1` for Professional.
+local package is `20.0.1.0.2` for Free and `20.0.1.3.2` for Professional.
 
 ## Functional verification
 
-The final automated run completed **64 functional tests with zero failures and
-zero errors** in **8.97 seconds**, using 7,801 database queries including fixture
+The final automated run completed **68 functional tests with zero failures and
+zero errors** in **9.82 seconds**, using 8,051 database queries including fixture
 creation. These timings describe this synthetic suite on this development host.
 They are not a production-volume benchmark.
 
@@ -98,7 +98,7 @@ owner-readable laboratory credentials, which are excluded from the distribution.
 ## Development activation
 
 Both addons are installed in `odoo_all_clean`, served by the existing Odoo 20
-development runtime. A labelled demo product and Demo diagnosis menu are present.
+development runtime. Internal labelled test products remain available; the old demo menu has been removed.
 Two initial monitors cover delivery commitments and material coverage for the
 main development company and warehouse. Notifications are disabled. The bounded
 scheduled action is active and respects each monitor's own interval.
@@ -195,12 +195,32 @@ order links open their native forms. Browser checks report no runtime errors.
 The complete dashboard check also passes KPI/RPC reconciliation, filtered drill
 downs, warehouse/history controls and a 420-pixel viewport layout. Results are in
 `.work/logistics-demand-ui-result.json` and
-`.work/logistics-dashboard-ui-result.json`. Professional 20.0.1.3.0 is active in
+`.work/logistics-dashboard-ui-result.json`. Professional 20.0.1.3.2 is active in
 `odoo_all_clean`; existing alerts need no monitor rerun to display the trace.
 
 ## Publication metadata revision
 
-Free 20.0.1.0.1 and Pro 20.0.1.3.1 add final store metadata, the agreed support
+Free 20.0.1.0.2 and Pro 20.0.1.3.2 add final store metadata, the agreed support
 scope and Professional's OPL-1 license and EUR 149 price. The diagnostic and
 monitoring code is identical to the 64-test verified revision described above.
 No Enterprise test or performance certification is implied by these metadata.
+
+## Demo navigation removal
+
+The new Free package has no demo manifest entry or demo XML. Customer navigation
+uses Diagnose with existing products and documents. Native post-upgrade scripts
+in both Free and Pro remove the legacy module-owned menu. They remove its action
+only when no customer menu reuses it. Products are never deleted or archived by
+this cleanup; an unrelated menu with the same label is unaffected.
+
+The actual upgrade was exercised with noupdate legacy records in a disposable
+database. Both migration runners executed. Thirteen business tables, including
+products and product templates, retained identical row hashes. Four additional
+regressions cover Free and Pro, safe deletion, idempotence and customer action
+reuse. Development screenshots are refreshed after activating the cleanup.
+
+Authenticated development verification after activation confirms that Demo diagnosis
+is absent, Diagnose remains available and normal workflows pass without browser
+runtime errors. Updated evidence, diagnosis, exceptions and dashboard screenshots
+show the actual menu. Results are in .work/logistics-no-demo20-dashboard-ui-result.json,
+.work/logistics-no-demo20-demand-ui-result.json and .work/logistics-no-demo20-diagnosis-ui-result.json.

@@ -55,7 +55,7 @@ or external license-check service is implemented.
 
 Analysis never executes procurement, reserves stock, confirms documents or alters
 business configuration. Diagnostic execution in the Free addon stores temporary
-reports. Optional demo installation creates a clearly labelled product fixture. Professional stores its own configuration, runs, alerts, history and,
+reports. Professional stores its own configuration, runs, alerts, history and,
 when explicitly enabled, Odoo activities or email summaries.
 
 The standard engine methods for running procurements and changing quantities are
@@ -65,6 +65,7 @@ is deliberately replaced by an access-controlled ORM read of visible quants.
 ## Documentation
 
 - [User guide](docs/USER_GUIDE.md)
+- [Release notes](docs/RELEASE_NOTES.md)
 - [Architecture, extension points and scope](docs/ARCHITECTURE.md)
 - [Verification results and limitations](docs/VERIFICATION.md)
 - [Odoo Apps description](docs/ODOO_APPS_DRAFT.md)
@@ -81,8 +82,9 @@ python odoo-bin -d sm_logistics_verify \
 ```
 
 Synthetic tests create their own fixtures and roll them back. Notifications are
-suppressed when Odoo's test runner is active. The module demo data contains a
-clearly named storable component without stock, suitable for a manual shortage
-report. Demo data is loaded only when the database/module has demo data enabled.
+suppressed when Odoo's test runner is active. The distributed addon creates no
+example product or demo navigation, including in databases with Odoo demo data.
+Internal demonstration scenarios are maintained separately in the development
+workspace's tools/logistics_advisor_lab directory.
 
 Copyright Santa Marta AB. Licensed under LGPL-3.
