@@ -1,0 +1,1160 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* santamarta_logistics_advisor
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 00:12+0000\n"
+"PO-Revision-Date: 2026-12-26 00:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"%(action)s, %(method)s; route priority %(route)s, rule priority %(rule)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"%(auto)s automatic and %(manual)s manual reordering rules at the source "
+"location."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "%(model)s: %(name)s (ID %(id)s)"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"%(product)s: demand %(qty).3f %(unit)s; free allocated %(stock).3f, reserved"
+" %(reserved).3f, pending on time %(ontime).3f, late %(late).3f, uncovered "
+"%(missing).3f."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "%(rule)s: %(source)s to %(destination)s, priority %(priority)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "A cyclic BOM was encountered. Review its component structure."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "A matching normal BOM exists in the current configuration."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "A rule repeats in the upstream chain."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"A supply movement can have several downstream demands. Quantities are not "
+"assigned one-to-one by this link."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"A vendor price matches the current quantity, date, variant and company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Actual procurement depends on the available stock when Odoo executes the "
+"movement."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Add or review the BOM for this variant and company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__advice
+msgid "Advice"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:product.template,name:santamarta_logistics_advisor.product_demo_product_template
+msgid "Advisor Demo — Uncovered component"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__quantity
+msgid "Affected quantity (stock unit)"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Agree a delivery date or supply an analysis deadline."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__analyzer
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__analyzer
+msgid "Analyzer"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Availability is scoped to the source location subtree, company and required "
+"owner. Lot, package and removal constraints can further restrict actual "
+"reservation; positive free stock alone does not prove an Odoo error."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "BOM analysis exceeds its record or depth budget."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__checked_at
+msgid "Checked At"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__code
+msgid "Code"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__company_id
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__company_id
+msgid "Company"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields.selection,name:santamarta_logistics_advisor.selection__sm_logistics_diagnosis__status__done
+msgid "Completed"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__confidence
+msgid "Confidence"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Configure a vendor for this variant and company or review the procurement "
+"override."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Configured push candidate"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Confirm the relevant business document when appropriate and diagnose its "
+"stock moves."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Confirmed"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Continue monitoring actual execution."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Covered by available or reserved stock"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Covered by pending supply"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__create_uid
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__create_date
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Critical"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__deadline
+msgid "Deadline"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Delivery Risk Monitor"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Delivery commitment at risk"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Delivery risk cannot be compared against a customer commitment."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Demand %(qty).3f; reserved/prepared %(reserved).3f; visible free eligible "
+"stock %(free).3f %(unit)s. Policy %(policy)s; reserve date %(date)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.ui.menu,name:santamarta_logistics_advisor.menu_demo
+msgid "Demo diagnosis"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_demo_diagnosis
+msgid "Demo shortage diagnosis"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.ui.menu,name:santamarta_logistics_advisor.menu_diagnose
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_diagnosis_form
+msgid "Diagnose"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_mrp_production
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_product_product
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_product_template
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_purchase_order
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_sale_order
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_stock_move
+#: model:ir.actions.act_window,name:santamarta_logistics_advisor.action_diagnose_stock_picking
+msgid "Diagnose logistics"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__diagnosis_id
+msgid "Diagnosis"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/wizard/diagnosis.py:0
+msgid "Diagnosis — %s"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__display_name
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__display_name
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_engine__display_name
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_live_access__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Document Flow"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__source_ref
+msgid "Document or product"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Draft documents may not yet have stock moves. Matching origin text is not "
+"treated as an explicit relationship."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Draft movement"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__evidence
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_finding_form
+msgid "Evidence"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__source_ref
+msgid "Evidence record"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__explanation
+msgid "Explanation"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Explicit %(relation)s link from %(move)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Explicit %(relation)s relationship from %(move)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Follow the rule to inspect its route and locations."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,help:santamarta_logistics_advisor.field_sm_logistics_diagnosis__quantity
+msgid "Hypothetical quantity for a product diagnosis, in its stock unit."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__id
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__id
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_engine__id
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_live_access__id
+msgid "ID"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Incomplete reservation needs review"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Inferred"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Information"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Inspect Detailed Operations, lots, packages, ownership and competing "
+"reservations before considering Check Availability."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Inspect all linked demands before allocating supply."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Inspect its route, source, destination and priorities."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Inspect the remaining upstream chain."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Inspect the rule and the explicit stock movement chain."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Inspect the upstream route and stock at execution time."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Invalid analyzer, quantity or result limit."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__write_uid
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__write_date
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__line_ids
+msgid "Line"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model,name:santamarta_logistics_advisor.model_sm_logistics_live_access
+msgid "Live logistics evidence access"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model,name:santamarta_logistics_advisor.model_sm_logistics_engine
+msgid "Local logistics diagnosis engine"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_diagnosis_form
+msgid ""
+"Local, read-only diagnosis of the current logistics configuration and "
+"visible documents. Forecast allocations are estimates. This report does not "
+"modify logistics transactions."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Location %(location)s. Visible stock %(total).3f, reserved by all operations"
+" %(reserved).3f. Lots %(lots)s; packages %(packages)s; owners %(owners)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.ui.menu,name:santamarta_logistics_advisor.menu_logistics
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_diagnosis_form
+msgid "Logistics Advisor"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model,name:santamarta_logistics_advisor.model_sm_logistics_diagnosis
+msgid "Logistics diagnosis"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model,name:santamarta_logistics_advisor.model_sm_logistics_diagnosis_line
+msgid "Logistics finding and evidence"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Manual reservation policy"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Manufacturing BOM found"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Manufacturing component puts delivery at risk"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Manufacturing order"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Matching vendor price found"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "More findings exist than the configured limit."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Movement is reserved"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__name
+msgid "Name"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Narrow the scope or increase the result limit."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"No accessible stock document relationship is available for this source."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No applicable bill of materials"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No applicable pull rule"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No committed delivery date"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No explicit document chain found"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No matching or fallback vendor is visible."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No risk detected in the visible scope"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No uncovered or late supply was detected for the commitment."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No vendor available"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No vendor price matches all requested criteria."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "No visible pull rule supplies %(product)s into %(location)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "None"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Not applicable"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__observed
+msgid "Observed"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Odoo 19 progressively relaxes vendor selection constraints for buying. An "
+"unmatched minimum quantity or date alone does not prove that purchasing is "
+"blocked."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Odoo selects by variant, company, operation type and BOM priority."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_diagnosis_form
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_finding_form
+msgid "Open evidence record"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Open the document and follow its linked operations."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Operation date %(operation)s; committed date %(commitment)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Operation scheduled after commitment"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,help:santamarta_logistics_advisor.field_sm_logistics_diagnosis__deadline
+msgid ""
+"Optional required date. Stored document deadlines are used when available."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Procurement Doctor"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__product_id
+msgid "Product"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Product variant"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Purchase order"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__quantity
+msgid "Quantity"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields.selection,name:santamarta_logistics_advisor.selection__sm_logistics_diagnosis__status__draft
+msgid "Ready to diagnose"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__relevant_date
+msgid "Relevant Date"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Reservation Analyzer"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Reservation date has not arrived"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Reservation is incomplete"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Reservation is not required"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__result_limit
+msgid "Result Limit"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Result limit reached"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Review Replenishment and the scheduler at the source location."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Review component coverage in Shortage Analyzer."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Review routes and destination locations. This describes the current "
+"configuration."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Review source and destination locations."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Review the forecast, incoming documents and component requirements."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Review the purchase, manufacturing or transfer chain and communicate the "
+"risk."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Review vendor lead times and the selected procurement rule."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Review vendor validity, minimum quantity and procurement context."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Route cycle detected"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Route depth limit reached"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Rule selection uses explicit, product, category and warehouse routes in Odoo"
+" priority order. Push rules require an upstream movement and cannot start "
+"this demand."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Sales order"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/wizard/diagnosis.py:0
+msgid "Select a document or product."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Select a warehouse in the selected company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Select an allowed company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Select one supported document or product."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__severity
+msgid "Severity"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Shortage Analyzer"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Source location: %(location)s. Latest allocated incoming date: %(date)s."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__status
+msgid "Status"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Stock first, procurement if needed"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Stock move"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Stock-based replenishment"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Supply arrives after the required date"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"The analysis exceeds its record budget. Narrow the scope or increase the "
+"limit."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The analysis stops after 24 rules."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"The current Buy rule has no vendor candidate. Explicit procurement partners "
+"or vendor overrides can change the outcome."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The current route chain does not reach a supply action."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The delivery risk chain exceeds its record budget."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The document belongs to another company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The document flow exceeds its record budget."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/wizard/diagnosis.py:0
+msgid "The evidence belongs to another company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/wizard/diagnosis.py:0
+msgid "The evidence record no longer exists."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The execution time budget was reached. Existing alerts are preserved."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The manufacture rule has no visible matching normal BOM."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The movement explicitly references this stock rule."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The product belongs to another company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"The relationship is stored by Odoo. The rule displayed now may have changed "
+"since the movement was created."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The report is incomplete."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The route chain is incomplete."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The sales order has no committed date."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "The selected rule belongs to another company."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"The stored make-to-stock method does not itself generate a purchase or "
+"manufacturing order. Automatic reordering rules depend on forecasts, "
+"thresholds and the scheduler; manual rules require user action."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"The stored scheduled date falls after the commitment. It is an estimate, not"
+" a guaranteed completion date."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"This configured push rule can extend an upstream movement. Its presence does"
+" not establish that it was executed for this demand."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"This link is stored by Odoo. It does not imply that the document serves a "
+"single demand."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"This local stock forecast does not model finite manufacturing capacity, "
+"transport execution or supplier reliability."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "This route uses the hybrid procurement method."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"This rule is selected by the native Odoo rule lookup for the current "
+"configuration."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis_line__title
+msgid "Title"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Too many stock moves. Diagnose a smaller document."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Too many variants. Select a specific product variant."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Transfer"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Uncovered demand"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Undetermined"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Vendor fallback may be used"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid ""
+"Visible confirmed competing demands consume the common supply pool once, in "
+"scheduled-date order. Existing reservations are protected. Pending dates are"
+" forecasts and allocation is inferred, not a reservation."
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Waiting for an upstream operation"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model:ir.model.fields,field_description:santamarta_logistics_advisor.field_sm_logistics_diagnosis__warehouse_id
+msgid "Warehouse"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#. odoo-python
+#: code:addons/santamarta_logistics_advisor/models/engine.py:0
+msgid "Warning"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_finding_form
+msgid "What was observed"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_finding_form
+msgid "What you can consider"
+msgstr ""
+
+#. module: santamarta_logistics_advisor
+#: model_terms:ir.ui.view,arch_db:santamarta_logistics_advisor.view_finding_form
+msgid "Why this happens"
+msgstr ""

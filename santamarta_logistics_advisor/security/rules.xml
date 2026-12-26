@@ -1,0 +1,12 @@
+<odoo>
+  <record id="rule_diagnosis" model="ir.rule">
+    <field name="name">Logistics diagnosis company and ownership</field>
+    <field name="model_id" ref="model_sm_logistics_diagnosis"/>
+    <field name="domain_force">[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]</field>
+  </record>
+  <record id="rule_diagnosis_line" model="ir.rule">
+    <field name="name">Logistics diagnosis.line company and ownership</field>
+    <field name="model_id" ref="model_sm_logistics_diagnosis_line"/>
+    <field name="domain_force">[('company_id', 'in', company_ids), ('diagnosis_id.create_uid', '=', user.id)]</field>
+  </record>
+</odoo>

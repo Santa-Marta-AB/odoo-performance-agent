@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_diagnosis,Logistics diagnosis,model_sm_logistics_diagnosis,stock.group_stock_user,1,1,1,1
+access_diagnosis_line,Logistics diagnosis.line,model_sm_logistics_diagnosis_line,stock.group_stock_user,1,1,1,1
