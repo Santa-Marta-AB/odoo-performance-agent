@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_scan,Master data diagnosis,model_sm_mdc_scan,group_analyst,1,1,1,1
+access_finding,Master data finding,model_sm_mdc_finding,group_analyst,1,1,1,1

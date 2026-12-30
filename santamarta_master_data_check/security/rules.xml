@@ -1,0 +1,4 @@
+<odoo>
+<record id="scope_scan" model="ir.rule"><field name="name">Private diagnosis scope</field><field name="model_id" ref="model_sm_mdc_scan"/><field name="domain_force">[('user_id', '=', user.id), ('company_ids', 'not any', [('id', 'not in', company_ids)])]</field></record>
+<record id="scope_finding" model="ir.rule"><field name="name">Private finding scope</field><field name="model_id" ref="model_sm_mdc_finding"/><field name="domain_force">[('scan_id.user_id', '=', user.id), ('scan_id.company_ids', 'not any', [('id', 'not in', company_ids)])]</field></record>
+</odoo>
