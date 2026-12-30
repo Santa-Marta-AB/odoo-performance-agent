@@ -1,0 +1,21 @@
+{
+    'name': 'Santa Marta Master Data Check',
+    'version': '20.0.1.0.6',
+    'summary': 'Read-only product and contact quality checks with a visual dashboard',
+    'category': 'Tools',
+    'author': 'Santa Marta AB',
+    'website': 'https://santamarta.se',
+    'license': 'LGPL-3',
+    'price': 0.0,
+    'currency': 'EUR',
+    'depends': ['web', 'product'],
+    'data': ['security/groups.xml', 'security/ir.access.csv', 'views/check.xml'],
+    'assets': {'web.assets_backend': [
+        'santamarta_master_data_check/static/src/dashboard.js',
+        'santamarta_master_data_check/static/src/dashboard.xml',
+        'santamarta_master_data_check/static/src/dashboard.scss',
+    ]},
+    'images': ['static/description/dashboard.png'],
+    'application': True,
+    'installable': True,
+}

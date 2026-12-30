@@ -1,0 +1,23 @@
+<odoo>
+    <record id="action_dashboard" model="ir.actions.client"><field name="name">Dashboard</field><field name="tag">santamarta_master_data_check</field></record>
+    <record id="action_findings" model="ir.actions.client"><field name="name">Findings</field><field name="tag">santamarta_master_data_check_findings</field></record><record id="scan_list" model="ir.ui.view"><field name="name">sm.mdc.scan.list</field><field name="model">sm.mdc.scan</field><field name="arch" type="xml">
+        <list><field name="name"/><field name="company_ids" widget="many2many_tags"/><field name="scanned_at"/><field name="state" widget="badge"/><field name="finding_count"/></list>
+    </field></record>
+    <record id="scan_form" model="ir.ui.view"><field name="name">sm.mdc.scan.form</field><field name="model">sm.mdc.scan</field><field name="arch" type="xml">
+        <form><header><button name="action_run" type="object" string="Run diagnosis" class="btn-primary" invisible="state != 'draft'"/><field name="state" widget="statusbar"/></header><sheet>
+            <div class="alert alert-info" role="alert">Read-only diagnosis of products and contacts. It never merges, edits or archives source records. Findings are private to the analyst and selected companies.</div>
+            <group><group><field name="name" readonly="state != 'draft'"/><field name="company_ids" widget="many2many_tags" domain="[('id', 'in', context.get('allowed_company_ids', []))]" readonly="state != 'draft'"/><field name="user_id"/><field name="scanned_at"/></group>
+            <group string="Coverage"><field name="record_limit" readonly="state != 'draft'"/><field name="include_archived" readonly="state != 'draft'"/><field name="compare_companies" readonly="state != 'draft'"/></group></group>
+            <group string="Your data requirements"><field name="require_reference" readonly="state != 'draft'"/><field name="require_barcode" readonly="state != 'draft'"/><field name="require_email" readonly="state != 'draft'"/><field name="require_country" readonly="state != 'draft'"/></group>
+            <p class="text-muted">A missing optional field is not an Odoo error. Cross-company similarities are comparisons, not proof of duplicates. Results are a dated snapshot; create a new diagnosis to refresh them.</p>
+            <field name="finding_ids" readonly="1" invisible="state != 'done'"><list><field name="name"/><field name="severity" widget="badge"/><field name="record_count"/><field name="status" widget="badge"/></list></field>
+        </sheet></form>
+    </field></record>
+    <record id="finding_form" model="ir.ui.view"><field name="name">sm.mdc.finding.form</field><field name="model">sm.mdc.finding</field><field name="arch" type="xml">
+        <form create="0" delete="0"><header><button name="action_open_records" type="object" string="Open affected records" class="btn-primary"/></header><sheet><group><field name="name"/><field name="scan_id" readonly="1"/><field name="severity"/><field name="certainty"/><field name="record_count"/><field name="status"/></group><group><field name="reason"/><field name="details"/><field name="recommendation"/></group></sheet></form>
+    </field></record>
+    <record id="action_scans" model="ir.actions.act_window"><field name="name">Diagnoses and settings</field><field name="res_model">sm.mdc.scan</field><field name="view_mode">list,form</field></record>
+    <menuitem id="menu_root" name="Master Data Check" web_icon="santamarta_master_data_check,static/description/icon.png" sequence="45" groups="santamarta_master_data_check.group_analyst"/>
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" action="action_dashboard" sequence="10"/>
+    <menuitem id="menu_findings" name="Findings" parent="menu_root" action="action_findings" sequence="20"/><menuitem id="menu_scans" name="Diagnoses and settings" parent="menu_root" action="action_scans" sequence="30"/>
+</odoo>
